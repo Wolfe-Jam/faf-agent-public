@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-02'
+generated: '2026-12-03'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -541,7 +541,7 @@ docs:
           </div>
   - repo: Wolfe-Jam/claude-faf-mcp
     path: README.md
-    sha: e1dceb6dea64ac094410a27773bb210e4ea98af0
+    sha: a880a8d505bea4ebaaa835656863340dcdb37a65
     intro: '**7.0.0 is a major release — scores can move.** claude-faf-mcp now scores with faf-cli 8''s always-33 engine. A .faf without the 12 enterprise slotignored markers counts them as empty (21 filled = 64%): run faf_auto and it writes the markers. The npx config and the SessionStart hook are not pinned to a version, so an install that runs npx -y claude-faf-mcp moves to 7.x on its next start. Every change is in the CHANGELOG.'
     sections:
       - heading: claude-faf-mcp
@@ -583,7 +583,19 @@ docs:
           Core 14 MCP tools (30 with `FAF_TOOLS=all`). IANA-registered formats (`application/vnd.faf+yaml` · `application/vnd.fafm+yaml`).
 
           ---
-      - heading: What's New in v7.2.0 — The Human Slots Edition
+      - heading: What's New in v7.3 — The Same Bytes Edition
+        body: |-
+          **claude-faf-mcp as faf-cli's twin: same finder, reader, names and writers.**
+
+          claude-faf-mcp writes what faf export and faf sync write, in the folder they write it.
+          AGENTS.md carries the release gate and CI, CLAUDE.md imports AGENTS.md, and every file names the facts file as found.
+
+          - **faf-cli 8.13.2 inside.** Every context file goes through faf-cli's own writers; a test runs `faf export` and `faf sync` in a twin repo and compares the bytes.
+          - **Files land in the folder asked for**, naming `../project.faf` from a folder below the project, as `faf sync` there does.
+          - **CLAUDE.md imports AGENTS.md**, from the first `faf_sync { all }` on; the session refresh keeps it in step.
+          - **Upgrade note:** files written beside the `.faf` by an older sync from a subfolder are left as they are; the next `faf_sync` writes in the folder asked for.
+          - **7.3.1:** AGENTS.md is in the repo and the package (7.3.0 was tagged but never published).
+      - heading: v7.2.0 — The Human Slots Edition
         body: |-
           **Claude suggests, you confirm. claude-faf-mcp no longer writes your project's goal or six W's: faf_go shows each suggestion with its source, and only what you confirm is written.**
 
@@ -671,7 +683,7 @@ docs:
           ---
       - heading: Claude Desktop — one click
         body: |-
-          [**⬇ Download `claude-faf-mcp-7.2.2.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.2.2/claude-faf-mcp-7.2.2.mcpb)
+          [**⬇ Download `claude-faf-mcp-7.3.1.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.3.1/claude-faf-mcp-7.3.1.mcpb)
 
           Open it in Claude Desktop. The extension runs the server bundled inside it (no npx, no network at start) and lists the Core 14 tools.
       - heading: Claude Desktop — config
@@ -1756,10 +1768,22 @@ docs:
           **Anthropic MCP [#2759](https://github.com/modelcontextprotocol/servers/pull/2759)** · **IANA Registered:** `application/vnd.faf+yaml` · [faf.one](https://faf.one) · [npm](https://www.npmjs.com/package/faf-cli)
   - repo: Wolfe-Jam/faf-mcp
     path: README.md
-    sha: c1bd9a39fd6de0697e19ae3d72132446ad46ff1b
+    sha: 95f2103275af2990a9a75becd43dc9d9793e27f2
     intro: The Interop MCP for Context — the Cursor / IDE Edition. Persistent context for Cursor, VS Code, and every MCP-compatible IDE. IANA-registered application/vnd.faf+yaml. Start with "Use FAF".
     sections:
-      - heading: What's New in 4.2.0 — The Human Slots Edition
+      - heading: What's New in 4.3.0 — The Same Bytes Edition
+        body: |-
+          **faf-mcp as faf-cli's twin: same finder, reader, names and writers.**
+
+          faf-mcp writes what faf export and faf sync write.
+          AGENTS.md carries the release gate and CI, CLAUDE.md imports AGENTS.md, and every file names the facts file as found.
+
+          - **faf-cli 8.13.2 inside.** Every context file goes through faf-cli's own reader and writers; a test runs `faf export` and `faf sync` in a twin repo and compares the bytes.
+          - **AGENTS.md: Before a release and CI**, read from `package.json` and `.github/workflows/`.
+          - **The facts file named as found:** `.faf`, `../project.faf` or `project.faf`, in the files and the replies; numbers as written.
+          - **CLAUDE.md imports AGENTS.md**, and `faf_claude { all }` writes AGENTS.md first.
+          - **Fixed:** `faf_auto` never rewrites a project.faf one folder up or a legacy `.faf`; `faf_claude` with a missing folder writes nothing.
+      - heading: 4.2.0 — The Human Slots Edition
         body: |-
           **AI suggests, you confirm. faf-mcp no longer writes your project's goal or six W's: faf_go shows each suggestion with its source, and only what you confirm is written.**
 
@@ -1870,6 +1894,53 @@ docs:
           | **Bun** | `bunx faf-mcp` |
 
           ---
+      - heading: How to
+        body: Each recipe is one tool call your IDE's AI makes for you. Ask in plain words ("Use FAF to score my project") or name the tool. The output shown is real, from a small Express app.
+      - heading: Create project.faf for an existing repo
+        body: |-
+          ```text
+          faf_auto
+          ```
+
+          It detects the stack from `package.json` and the repo, writes `project.faf` and `CLAUDE.md`, and scores the result:
+
+          ```text
+          ✅ Created project.faf
+          ✅ Created CLAUDE.md
+          📊 Before: 0% | After: 24% (+24%)
+          1 suggestion for the goal and the six W's (README.md) — confirm it in faf_go
+          ```
+
+          `faf_init` creates an empty `project.faf` instead, with no detection.
+      - heading: Fill in the goal and the six W's
+        body: |-
+          Detection can't know why a project exists or who it's for. `faf_go` asks, one field at a time, with a suggestion and where it came from. Nothing is written until you answer.
+
+          ```text
+          faf_go
+          → { "field": "project.goal", "suggested": "A small web API for orders.", "source": "README.md § first paragraph", … }
+
+          faf_go { answers: { "project.goal": "A small web API for orders." } }
+          → ✅ Updated 1 field(s) in project.faf · 📊 New Score: 29%
+          ```
+
+          Run `faf_go` again until no questions are left.
+      - heading: Write every agent's context file
+        body: |-
+          ```text
+          faf_claude { all: true }
+          → Files written: CLAUDE.md · AGENTS.md · .cursorrules · GEMINI.md
+          ```
+
+          Each file gets a faf-managed block (`# faf:start` … `# faf:end` in `.cursorrules`). Anything you wrote outside the block stays as it was.
+      - heading: Bring an existing .cursorrules or AGENTS.md in
+        body: |-
+          ```text
+          faf_cursor { action: "import", merge: true }
+          faf_agents { action: "import", merge: true }
+          ```
+
+          The file's content goes into `project.faf` (a `.cursorrules` rule list lands in `project.guidelines`), so the next `faf_claude { all: true }` writes it into every format.
       - heading: Interop Tools
         body: |-
           | Tool | Platform | Action |
