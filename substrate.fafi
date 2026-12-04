@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-03'
+generated: '2026-12-04'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -289,47 +289,29 @@ docs:
           *[faf.one](https://faf.one) · MIT*
   - repo: Wolfe-Jam/faf-cli
     path: README.md
-    sha: 272ff6c52ea528eaeb4ff9fa258d6cc33fa3faac
+    sha: ad4c92e7b615524710e4ae6060e6c35bd5d1c2c8
     intro: CLI for the .faf and .fafm IANA-registered formats — AI context + memory that versions with your code
     sections:
-      - heading: The context every AI coding agent reads — authored from your repo, never guessed.
+      - heading: How it works
         body: |-
-          **One `.faf` file → `AGENTS.md` · `CLAUDE.md` · `GEMINI.md` · `.cursorrules`,<br>
-          detected from your real stack, scored, and versioned with your code. No drift. No re-explaining.**
+          | Step | Run | You get |
+          |------|-----|---------|
+          | **1. Detect** | `npx faf-cli auto` | `project.faf` with your stack detected and scored, plus suggestions for the goal and six W's |
+          | **2. Confirm** | `npx faf-cli go` | each suggestion in gray: Tab to edit, Enter to confirm. Only what you confirm is written |
+          | **3. Write** | `npx faf-cli export` · `npx faf-cli sync` | `AGENTS.md`, `GEMINI.md`, `.cursorrules` and Copilot's instructions · `CLAUDE.md`, importing `AGENTS.md` |
 
-          <!-- ① PRIME — the crown receipts -->
-          [![Anthropic MCP #2759](https://img.shields.io/badge/Anthropic_MCP-merged_%232759-blueviolet)](https://github.com/modelcontextprotocol/servers/pull/2759)
-          [![IANA vnd.faf+yaml](https://img.shields.io/badge/IANA-vnd.faf%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.faf+yaml)
-          [![IANA vnd.fafm+yaml](https://img.shields.io/badge/IANA-vnd.fafm%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafm+yaml)
-          [![IANA vnd.fafa+yaml](https://img.shields.io/badge/IANA-vnd.fafa%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafa+yaml)
-          [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
-          [![downloads](https://img.shields.io/npm/dt/faf-cli?color=008B8B&label=downloads)](https://www.npmjs.com/package/faf-cli)
-          [![npm](https://img.shields.io/npm/v/faf-cli?color=00CCFF)](https://www.npmjs.com/package/faf-cli)
-          [![Business card · Get yours →](https://wolfe-jam.github.io/agent-business-card/badge.svg)](https://wolfe-jam.github.io/agent-business-card/?repo=Wolfe-Jam/faf-cli)
+          <div align="center">
 
-          <br>
+          ![The whole flow on a fresh repo: npx faf-cli auto at 35%, npx faf-cli go to Trophy 100%, export and sync, then tree shows AGENTS.md, CLAUDE.md and project.faf beside package.json](./demos/faf-flow.gif)
 
-          [![FAF downloads](https://img.shields.io/endpoint?url=https://faf.one/api/downloads.json)](https://faf.one/downloads) · across npm, PyPI and crates.io · **IANA-registered · Anthropic-merged (#2759)**
-
-          ⭐ [Star it on GitHub](https://github.com/Wolfe-Jam/faf-cli): bookmarks it for you, helps other devs find it too.
-
-          <!-- ② papers · funnel · testing — one line -->
-          [![DOI: Context paper](https://img.shields.io/badge/DOI-Context%20paper-FF6B35)](https://doi.org/10.5281/zenodo.18251362)
-          [![DOI: Memory paper](https://img.shields.io/badge/DOI-Memory%20paper-FF6B35)](https://doi.org/10.5281/zenodo.20348942)
-          [![project.faf → faf](https://img.shields.io/badge/project.faf-inside-008B8B)](https://github.com/Wolfe-Jam/faf)
-          [![TAF](./badge.svg)](https://github.com/Wolfe-Jam/taf-git)
-          [![CI](https://github.com/Wolfe-Jam/faf-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfe-Jam/faf-cli/actions/workflows/ci.yml)
-
-          FAF defines. AGENTS.md instructs. AI codes.
-
-          <!-- trophy — bottom of hero -->
-          [![FAF Trophy 100%](https://img.shields.io/badge/FAF-%E2%9C%AA%20100%25-000000?labelColor=FF6B35)](https://faf.one)
+          <sub>The whole flow, a real run at 2× speed: <code>auto</code>, then <code>go</code> with answers typed for a made-up repo (✪ 100%), then <code>export</code> and <code>sync</code>, then <code>tree</code> (<a href="./demos/faf-flow.tape">tape</a>).</sub>
 
           </div>
 
           ```
           project/
           ├── AGENTS.md        ← agents follow this
+          ├── CLAUDE.md        ← Claude reads this
           ├── package.json     ← npm reads this
           ├── project.faf      ← AI reads this
           ├── README.md        ← humans read this
@@ -362,7 +344,7 @@ docs:
           ---
       - heading: Your own project
         body: |-
-          bunx faf-cli init              # Create .faf
+          bunx faf-cli init              # Create project.faf
           bunx faf-cli auto              # Fill the tech slots from the repo, then score
           bunx faf-cli go                # Confirm the goal and six W's, suggested in gray
           ```
@@ -382,7 +364,7 @@ docs:
           | Command | What it does |
           |---------|--------------|
           | `faf init` | Create `project.faf` from your local project; suggest the goal and six W's |
-          | `faf git <url>` | Instant `.faf` from any GitHub repo (a shallow clone) |
+          | `faf git <url>` | `project.faf` for any public GitHub repo, from one shallow clone |
           | `faf auto` | Detect the stack, fill the slots it detects, score; suggest the goal and six W's (runs `faf init` first if there is no `project.faf`) |
           | `faf go` | Fill the human slots: each suggestion in gray, Tab to edit, Enter to confirm (`--github`: also the repo's GitHub description) |
           | `faf score` | Check AI-readiness (0–100%) |
@@ -391,7 +373,7 @@ docs:
           | `faf memory` | `.fafm` soul ops — convert Claude memory, etch, recall, ls, show |
           | `faf diff` / `log` | Semantic context diff + score timeline across git history |
           | `faf hooks --install` | Pre-commit guard against context regression |
-          | `faf taf setup` | Write the CI workflow that prints a Test Receipt for every run: a test job with a read-only token, then a receipt job (JavaScript with Jest, Vitest or Bun; Python; Go; Rust; Java with Maven or Gradle; .NET) |
+          | `faf taf setup` | Show the CI workflow that gives every run a Test Receipt (`--write` creates it): a test job with a read-only token, then a receipt job (JavaScript with Jest, Vitest or Bun; Python; Go; Rust; Java with Maven or Gradle; .NET) |
           | `faf taf receipts` | Your Test Receipts in the terminal, newest first |
           | `faf compile` / `decompile` | `.faf` → `.fafb` **v2** sealed brick; `decompile` shows sections as JSON |
           | `faf check` | Validate a `.faf` file |
@@ -408,7 +390,13 @@ docs:
           faf memory etch "a durable fact" --id my-fact
           faf memory show
           ```
-      - heading: What's New in v8.13.0 — The Every Repo Edition
+      - heading: What's New in v8.13.2
+        body: |-
+          - **project.html names the facts file as the other files do, never this machine's path** ([#300](https://github.com/Wolfe-Jam/faf-cli/issues/300)): the footer, title, eyebrow and description use `project.faf`, `.faf` or `../project.faf`.
+          - **A `project.faf` that links to another file is named `project.faf`** ([#296](https://github.com/Wolfe-Jam/faf-cli/issues/296)), not the linked file's name.
+          - **`faf taf setup` uses taf-git 3.0.2** ([#295](https://github.com/Wolfe-Jam/faf-cli/pull/295)).
+          - **v8.13.1:** `factsRefFor` is a root export ([#293](https://github.com/Wolfe-Jam/faf-cli/pull/293)), so the MCP servers name the facts file the way `faf export` does.
+      - heading: v8.13.0 — The Every Repo Edition
         body: |-
           **faf auto knows Cargo workspaces and Agent Plugins, and AGENTS.md carries the release gate and the CI checks.**
 
@@ -435,13 +423,13 @@ docs:
 
           | Tier | Score | Status |
           |------|-------|--------|
-          | ✪ **Trophy** | 100% | AI never has to guess — target |
-          | ★ **Gold** | 99%+ | 1 slot from Trophy |
-          | ◆ **Silver** | 95%+ | Close — keep going |
-          | ◇ **Bronze** | 85%+ | On the ladder (was the old recommend-min; not the target) |
-          | ● **Green** | 70%+ | Interim — keep going |
-          | ● **Yellow** | 55%+ | AI flipping coins |
-          | ○ **Red** | <55% | AI working blind |
+          | ✪ **Trophy** | 100% | AI never has to guess |
+          | ★ **Gold** | 99% | One step from Trophy |
+          | ◆ **Silver** | 95–98% | Close; AI guesses on a little |
+          | ◇ **Bronze** | 85–94% | On the ladder; AI still guesses |
+          | ● **Green** | 70–84% | Halfway; AI guesses often |
+          | ● **Yellow** | 55–69% | AI flipping coins |
+          | ○ **Red** | 1–54% | AI working blind |
           | ♡ **White** | 0% | No context at all |
 
           **Always-33.** The score is filled ÷ active across all 33 Mk4 slots. Your app-type decides which slots are active; the rest are `slotignored` and stay visible. Same file, same engine, same number — see [docs/SCORING.md](./docs/SCORING.md).
@@ -495,17 +483,37 @@ docs:
           ---
       - heading: Testing
         body: |-
-          > **Robust. Reliable. Next-level WJTTC tested.** — The Foundation Edition.
-
           ```bash
-          npm test                       # extensive WJTTC + e2e suite
+          bun run test                   # the full suite: WJTTC tiers + e2e
           ```
+
+          2,800+ tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
 
           - **WJTTC Build Resilience** — regression classes locked.
           - **WJTTC Kernel Stress** — WASM kernel boundary tests.
           - **e2e lifecycle** — commands in sequence.
 
-          Test reports in `reports/`.
+          ---
+      - heading: Recognition
+        body: |-
+          <div align="center">
+
+          [![IANA vnd.fafm+yaml](https://img.shields.io/badge/IANA-vnd.fafm%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafm+yaml)
+          [![IANA vnd.fafa+yaml](https://img.shields.io/badge/IANA-vnd.fafa%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafa+yaml)
+          [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
+          [![downloads](https://img.shields.io/npm/dt/faf-cli?color=008B8B&label=downloads)](https://www.npmjs.com/package/faf-cli)
+          [![Business card · Get yours →](https://wolfe-jam.github.io/agent-business-card/badge.svg)](https://wolfe-jam.github.io/agent-business-card/?repo=Wolfe-Jam/faf-cli)
+
+          [![FAF downloads](https://img.shields.io/endpoint?url=https://faf.one/api/downloads.json)](https://faf.one/downloads) · across npm, PyPI and crates.io · **IANA-registered · Anthropic-merged (#2759)**
+
+          [![DOI: Context paper](https://img.shields.io/badge/DOI-Context%20paper-FF6B35)](https://doi.org/10.5281/zenodo.18251362)
+          [![DOI: Memory paper](https://img.shields.io/badge/DOI-Memory%20paper-FF6B35)](https://doi.org/10.5281/zenodo.20348942)
+          [![project.faf → faf](https://img.shields.io/badge/project.faf-inside-008B8B)](https://github.com/Wolfe-Jam/faf)
+          [![TAF](./badge.svg)](https://github.com/Wolfe-Jam/taf-git)
+          [![CI](https://github.com/Wolfe-Jam/faf-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfe-Jam/faf-cli/actions/workflows/ci.yml)
+          [![FAF Trophy 100%](https://img.shields.io/badge/FAF-%E2%9C%AA%20100%25-000000?labelColor=FF6B35)](https://faf.one)
+
+          </div>
 
           ---
       - heading: Support
@@ -1768,7 +1776,7 @@ docs:
           **Anthropic MCP [#2759](https://github.com/modelcontextprotocol/servers/pull/2759)** · **IANA Registered:** `application/vnd.faf+yaml` · [faf.one](https://faf.one) · [npm](https://www.npmjs.com/package/faf-cli)
   - repo: Wolfe-Jam/faf-mcp
     path: README.md
-    sha: 95f2103275af2990a9a75becd43dc9d9793e27f2
+    sha: 55ce4d329e5467089261e0bcdd05bc0622af69d0
     intro: The Interop MCP for Context — the Cursor / IDE Edition. Persistent context for Cursor, VS Code, and every MCP-compatible IDE. IANA-registered application/vnd.faf+yaml. Start with "Use FAF".
     sections:
       - heading: What's New in 4.3.0 — The Same Bytes Edition
@@ -1929,7 +1937,7 @@ docs:
         body: |-
           ```text
           faf_claude { all: true }
-          → Files written: CLAUDE.md · AGENTS.md · .cursorrules · GEMINI.md
+          → Files written: CLAUDE.md · AGENTS.md · .cursorrules · GEMINI.md · .github/copilot-instructions.md
           ```
 
           Each file gets a faf-managed block (`# faf:start` … `# faf:end` in `.cursorrules`). Anything you wrote outside the block stays as it was.
@@ -1969,7 +1977,7 @@ docs:
                               Single source of truth
           ```
 
-          - `faf_claude { all: true }` writes all four formats at once
+          - `faf_claude { all: true }` writes every format at once, GitHub Copilot's instructions included
           - `faf_agents`, `faf_cursor` and `faf_gemini` can also import an existing file: `merge: true` merges it into `project.faf`
           - Content outside the faf-managed block is preserved, byte for byte
           - Works across teams, branches, sessions
@@ -2024,7 +2032,7 @@ docs:
           | `faf_context` | Set or show the active project path |
           | `faf_about` | What the IANA-registered `.faf` format is, in plain language |
           | **Interop Tools** | |
-          | `faf_claude` | Write CLAUDE.md from `project.faf` (`all:true` also writes AGENTS.md, .cursorrules, GEMINI.md) |
+          | `faf_claude` | Write CLAUDE.md from `project.faf` (`all:true` also writes AGENTS.md, .cursorrules, GEMINI.md, .github/copilot-instructions.md) |
           | `faf_agents` | Import AGENTS.md into `project.faf`, or write it from `project.faf` |
           | `faf_cursor` | Import .cursorrules into `project.faf`, or write it from `project.faf` |
           | `faf_gemini` | Import GEMINI.md into `project.faf`, or write it from `project.faf` |
