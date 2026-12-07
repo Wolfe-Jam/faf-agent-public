@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-06'
+generated: '2026-12-07'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -289,7 +289,7 @@ docs:
           *[faf.one](https://faf.one) · MIT*
   - repo: Wolfe-Jam/faf-cli
     path: README.md
-    sha: 32dd3ff557f7f80c58b33cc71e64df2740b8d3da
+    sha: bb8a6c2f08f7b8e5b2912c70651809d446dfb01c
     intro: CLI for the .faf and .fafm IANA-registered formats — AI context + memory that versions with your code
     sections:
       - heading: How it works
@@ -390,15 +390,19 @@ docs:
           faf memory etch "a durable fact" --id my-fact
           faf memory show
           ```
-      - heading: What's New in v8.14.0 — The Every Stack Edition
+      - heading: What's New in v8.15.0 — The Every Command Edition
+        body: |-
+          **Every stack faf-cli reads now gets its build, test and lint commands from what the repo declares, run with its own tools.**
+
+          - **Each stack's own tools** ([#318](https://github.com/Wolfe-Jam/faf-cli/pull/318)): scripts through the declared package manager (`pnpm run`, `yarn`, `bun run`); Python through tox, nox or pytest with `uv run` / `poetry run`, plus `uv build` and `ruff check .`; `./mvnw` and `./gradlew` when committed; `dotnet build` and `dotnet test`; rspec, `bin/rails test`, the Rakefile's test task and rubocop; `swift build` / `swift test`; Dart and Flutter `test` and `analyze`. They reach `project.faf`'s commands, and AGENTS.md from there.
+          - **A Makefile target counts by its whole name** ([#318](https://github.com/Wolfe-Jam/faf-cli/pull/318)): `make build-constraints` is not the build.
+          - **faf's git checks keep their answer on a busy machine** ([#289](https://github.com/Wolfe-Jam/faf-cli/issues/289)): under Bun, a quick child's output could come back empty under load; it now goes through files and is read back after the child exits.
+      - heading: v8.14.0 — The Every Stack Edition
         body: |-
           **Python repos, and every stack faf-cli reads, now take their name, type and description from what their own manifest declares, the way package.json always did.**
 
-          - **Python, read from what it declares** ([#313](https://github.com/Wolfe-Jam/faf-cli/pull/313)): pyproject.toml, setup.cfg, setup.py (never run), requirements files and Pipfile give the name, the type (MCP server, backend, CLI, data-science or library, each with a `# found:`), the runtime as declared, the package manager, the build backend and PyPI as hosting. Trove classifiers suggest `who`, `when` and `what`.
-          - **Every stack names the project from its manifest** ([#314](https://github.com/Wolfe-Jam/faf-cli/pull/314)): Cargo.toml, pubspec.yaml, go.mod, .csproj, pom.xml and Gradle, .gemspec, Package.swift and build.zig.zon, not the folder name. Their descriptions are suggested for the goal and `what`, confirmed in `faf go`. A Maven parent or a workspace root is named by its member (`guava-parent` → guava).
-          - **Every number reads as written** ([#303](https://github.com/Wolfe-Jam/faf-cli/issues/303)): `2026.10` stays `2026.10` in AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules, Copilot's instructions and project.html.
-          - **A project.html from an older release is replaced, not refused** ([#307](https://github.com/Wolfe-Jam/faf-cli/issues/307)).
-          - **v8.13.1–8.13.2:** project.html never prints this machine's path, a linked `project.faf` keeps its own name, `faf taf setup` uses taf-git 3.0.2, and `factsRefFor` is a root export.
+          - **Python, read from what it declares** ([#313](https://github.com/Wolfe-Jam/faf-cli/pull/313)): name, type (with a `# found:`), runtime, package manager, build backend and PyPI as hosting; Trove classifiers suggest `who`, `when` and `what`.
+          - **Every stack names the project from its manifest** ([#314](https://github.com/Wolfe-Jam/faf-cli/pull/314)), not the folder name; a Maven parent or a workspace root is named by its member (`guava-parent` → guava).
 
           Earlier editions: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Wolfe-Jam/faf-cli/releases)
 
@@ -446,6 +450,7 @@ docs:
         body: |-
           Pivotal releases — full history in [CHANGELOG.md](./CHANGELOG.md):
 
+          - **v8.15 — Every Command** — build, test and lint commands for every stack, from what the repo declares, run with its own tools.
           - **v8.14 — Every Stack** — Python and every stack read from what the manifest declares: name, type, description.
           - **v8.13 — Every Repo** — Cargo workspaces and Agent Plugins; AGENTS.md carries the release gate and the CI checks.
           - **v8.12 — One Source** — every agent file keeps to its lane; CLAUDE.md imports AGENTS.md.
@@ -481,7 +486,7 @@ docs:
           bun run test                   # the full suite: WJTTC tiers + e2e
           ```
 
-          3,094 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
+          3,139 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
 
           - **WJTTC Build Resilience** — regression classes locked.
           - **WJTTC Kernel Stress** — WASM kernel boundary tests.
@@ -543,38 +548,64 @@ docs:
           </div>
   - repo: Wolfe-Jam/claude-faf-mcp
     path: README.md
-    sha: a880a8d505bea4ebaaa835656863340dcdb37a65
-    intro: '**7.0.0 is a major release — scores can move.** claude-faf-mcp now scores with faf-cli 8''s always-33 engine. A .faf without the 12 enterprise slotignored markers counts them as empty (21 filled = 64%): run faf_auto and it writes the markers. The npx config and the SessionStart hook are not pinned to a version, so an install that runs npx -y claude-faf-mcp moves to 7.x on its next start. Every change is in the CHANGELOG.'
+    sha: 1a815e7ea344face62770393708e98b62098941a
+    intro: '| Step | Tool | You get | |------|------|---------| | **1. Detect** | faf_auto | project.faf from your repo, scored | | **2. Confirm** | faf_go | each suggestion with its source; only what you confirm is written | | **3. Write** | faf_sync · faf_tri_sync | CLAUDE.md (importing AGENTS.md when there is one) · Claude Code''s MEMORY.md |'
     sections:
-      - heading: claude-faf-mcp
+      - heading: How it works
         body: |-
-          [![npm version](https://img.shields.io/npm/v/claude-faf-mcp?color=00CCFF)](https://www.npmjs.com/package/claude-faf-mcp)
-          [![Smithery](https://img.shields.io/badge/Smithery-listed-00CCFF)](https://smithery.ai/servers/wolfe-jam/claude-faf-mcp)
-          [![FAF ✪ 100%](https://img.shields.io/badge/FAF-%E2%9C%AA%20100%25-000000?labelColor=FF6B35)](https://faf.one)
-          [![IANA: vnd.faf+yaml](https://img.shields.io/badge/IANA-vnd.faf%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.faf+yaml)[![IANA: vnd.fafm+yaml](https://img.shields.io/badge/IANA-vnd.fafm%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafm+yaml)
-          [![DOI: Context paper](https://img.shields.io/badge/DOI-Context%20paper-FF6B35)](https://doi.org/10.5281/zenodo.18251362)[![DOI: Memory paper](https://img.shields.io/badge/DOI-Memory%20paper-FF6B35)](https://doi.org/10.5281/zenodo.20348942)
+          | Step | Tool | You get |
+          |------|------|---------|
+          | **1. Detect** | `faf_auto` | `project.faf` from your repo, scored |
+          | **2. Confirm** | `faf_go` | each suggestion with its source; only what you confirm is written |
+          | **3. Write** | `faf_sync` · `faf_tri_sync` | CLAUDE.md (importing AGENTS.md when there is one) · Claude Code's MEMORY.md |
+
+          ```
+          You → 3 answers → project.faf → AI reads it → every session → forever
+
+          project.faf  ──→  CLAUDE.md     (faf_sync)
+          project.faf  ──→  MEMORY.md     (faf_tri_sync 🐘)
+          ```
+
+          Language, framework, package manager, build tools — faf-cli detects them from your existing files. The human context is the part only you can give.
+
+          ---
+      - heading: Claude Desktop — one click
+        body: |-
+          [**⬇ Download `claude-faf-mcp-7.3.1.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.3.1/claude-faf-mcp-7.3.1.mcpb)
+
+          Open it in Claude Desktop. The extension runs the server bundled inside it (no npx, no network at start) and lists the Core 15 tools.
+      - heading: Claude Desktop — config
+        body: |-
+          Add to `claude_desktop_config.json`, then restart Claude Desktop:
+
+          ```json
+          {
+            "mcpServers": {
+              "faf": { "command": "npx", "args": ["-y", "claude-faf-mcp"] }
+            }
+          }
+          ```
+
+          After `npm install -g claude-faf-mcp` you can use the installed bin instead: `{ "command": "claude-faf-mcp" }`. With Bun on Claude Desktop's PATH, `{ "command": "bunx", "args": ["claude-faf-mcp"] }` works too.
+      - heading: Pinning
+        body: 'The npx config and the SessionStart hook `faf_setup` installs (`npx -y claude-faf-mcp --session-refresh`) are not pinned: they run the latest release, so fixes arrive without a reinstall, and a new major arrives the same way. To stay on a major, write it in your config yourself: `"args": ["-y", "claude-faf-mcp@6"]`. The `.mcpb` runs the version it was built from.'
+      - heading: Then
+        body: |-
+          Run the `faf` command — Claude scores your project, fills what the repo can, asks you what only you can answer, verifies and syncs.
+
+          Or tell Claude your 3Ws: *"I'm building [what] for [who] because [why]"*
+      - heading: About this server
+        body: |-
+          **Persistent Project Context with Memory, looped for you.** One-click setup. 🐘 Nelly Never Forgets.
 
           **Home:** [faf.one/mcp](https://faf.one/mcp)
           **Site:** [claude.faf.one](https://claude.faf.one)
-
-          **Persistent Project Context with Memory, looped for you.** One-click setup. 🐘 Nelly Never Forgets.
-
-          [![MCP Registry: one.faf/claude-faf-mcp](https://img.shields.io/badge/MCP_Registry-one.faf%2Fclaude--faf--mcp-blueviolet)](https://registry.modelcontextprotocol.io/v0.1/servers?search=one.faf%2Fclaude-faf-mcp)
-          [![CI](https://github.com/Wolfe-Jam/claude-faf-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfe-Jam/claude-faf-mcp/actions/workflows/ci.yml)
-          [![NPM Downloads](https://img.shields.io/npm/dt/claude-faf-mcp?label=downloads&color=00CCFF)](https://www.npmjs.com/package/claude-faf-mcp)
-          [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-          [![Chat to FAFA live](https://img.shields.io/badge/Chat_to_FAFA_live-008B8B?style=flat&labelColor=000)](https://faf-voice.vercel.app/agent)
-          [![Business card · Get yours →](https://wolfe-jam.github.io/agent-business-card/badge.svg)](https://wolfe-jam.github.io/agent-business-card/?repo=Wolfe-Jam/claude-faf-mcp)
-
-          **FAF defines. MD instructs. AI codes.**
-
-          ⭐ [Star faf-cli on GitHub](https://github.com/Wolfe-Jam/faf-cli), the CLI this server is built on: bookmarks it for you, helps other devs find it too.
 
           **v0.2-conformant reader** of the [FAF Context Ingestion Contract](https://github.com/Wolfe-Jam/faf/blob/main/CONTEXT-INGESTION.md).
 
           > 🐘 **tri-sync** | `.faf` → `MEMORY.md` (`faf_tri_sync`), alongside `.faf` → `CLAUDE.md` (`faf_sync`).
 
-          > ⚡ **The `faf` prompt** — pick it from your host's prompt list (Claude Code shows it as `/mcp__<server name>__faf`). It scores your project, fills what the repo can, asks you only what only you can answer, verifies, and syncs.
+          > ⚡ **The `faf` command** — pick it from your host's list (Claude Code shows it as `/mcp__<server name>__faf`). It scores your project, fills what the repo can, asks you only what only you can answer, verifies, and syncs.
 
           > **7.0.0 is a major release — scores can move.** claude-faf-mcp now scores with faf-cli 8's always-33 engine. A `.faf` without the 12 enterprise `slotignored` markers counts them as empty (21 filled = 64%): run `faf_auto` and it writes the markers. The npx config and the SessionStart hook are not pinned to a version, so an install that runs `npx -y claude-faf-mcp` moves to 7.x on its next start. Every change is in the [CHANGELOG](./CHANGELOG.md).
 
@@ -582,7 +613,19 @@ docs:
 
           **Composes faf-cli** (the version is pinned in package.json). Detection, scoring, the renders and every writer are faf-cli's own functions, loaded as a dependency; claude-faf-mcp does not fork them and never runs a `faf` found on your PATH.
 
-          Core 14 MCP tools (30 with `FAF_TOOLS=all`). IANA-registered formats (`application/vnd.faf+yaml` · `application/vnd.fafm+yaml`).
+          Core 15 MCP tools (30 with `FAF_TOOLS=all`). IANA-registered formats (`application/vnd.faf+yaml` · `application/vnd.fafm+yaml`).
+
+          [![npm version](https://img.shields.io/npm/v/claude-faf-mcp?color=00CCFF)](https://www.npmjs.com/package/claude-faf-mcp)
+          [![Smithery](https://img.shields.io/badge/Smithery-listed-00CCFF)](https://smithery.ai/servers/wolfe-jam/claude-faf-mcp)
+          [![FAF ✪ 100%](https://img.shields.io/badge/FAF-%E2%9C%AA%20100%25-000000?labelColor=FF6B35)](https://faf.one)
+          [![IANA: vnd.faf+yaml](https://img.shields.io/badge/IANA-vnd.faf%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.faf+yaml)[![IANA: vnd.fafm+yaml](https://img.shields.io/badge/IANA-vnd.fafm%2Byaml-008B8B)](https://www.iana.org/assignments/media-types/application/vnd.fafm+yaml)
+          [![DOI: Context paper](https://img.shields.io/badge/DOI-Context%20paper-FF6B35)](https://doi.org/10.5281/zenodo.18251362)[![DOI: Memory paper](https://img.shields.io/badge/DOI-Memory%20paper-FF6B35)](https://doi.org/10.5281/zenodo.20348942)
+          [![MCP Registry: one.faf/claude-faf-mcp](https://img.shields.io/badge/MCP_Registry-one.faf%2Fclaude--faf--mcp-blueviolet)](https://registry.modelcontextprotocol.io/v0.1/servers?search=one.faf%2Fclaude-faf-mcp)
+          [![CI](https://github.com/Wolfe-Jam/claude-faf-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfe-Jam/claude-faf-mcp/actions/workflows/ci.yml)
+          [![NPM Downloads](https://img.shields.io/npm/dt/claude-faf-mcp?label=downloads&color=00CCFF)](https://www.npmjs.com/package/claude-faf-mcp)
+          [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+          [![Chat to FAFA live](https://img.shields.io/badge/Chat_to_FAFA_live-008B8B?style=flat&labelColor=000)](https://faf-voice.vercel.app/agent)
+          [![Business card · Get yours →](https://wolfe-jam.github.io/agent-business-card/badge.svg)](https://wolfe-jam.github.io/agent-business-card/?repo=Wolfe-Jam/claude-faf-mcp)
 
           ---
       - heading: What's New in v7.3 — The Same Bytes Edition
@@ -640,7 +683,7 @@ docs:
             - or **yours**, for the 6Ws.
           - **Tools that tell the truth.**
             - Every title, hint and schema matches what the tool does, and bad arguments are refused before anything runs.
-            - Core 14: `faf_setup` and `faf_tri_sync` join the default list.
+            - `faf_setup` and `faf_tri_sync` join the Core, the default list.
           - **Safe with any repo.**
             - A cloned repo's symlinks never reach your AI's context.
             - `faf_go` answers can't pollute objects.
@@ -681,43 +724,6 @@ docs:
           ```
 
           3Ws initiates the project with AI. 6Ws optimizes AI to 100%. Same YAML, same file. **[More examples → faf.one/ideas](https://faf.one/ideas)**
-
-          ---
-      - heading: Claude Desktop — one click
-        body: |-
-          [**⬇ Download `claude-faf-mcp-7.3.1.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.3.1/claude-faf-mcp-7.3.1.mcpb)
-
-          Open it in Claude Desktop. The extension runs the server bundled inside it (no npx, no network at start) and lists the Core 14 tools.
-      - heading: Claude Desktop — config
-        body: |-
-          Add to `claude_desktop_config.json`, then restart Claude Desktop:
-
-          ```json
-          {
-            "mcpServers": {
-              "faf": { "command": "npx", "args": ["-y", "claude-faf-mcp"] }
-            }
-          }
-          ```
-
-          After `npm install -g claude-faf-mcp` you can use the installed bin instead: `{ "command": "claude-faf-mcp" }`. With Bun on Claude Desktop's PATH, `{ "command": "bunx", "args": ["claude-faf-mcp"] }` works too.
-      - heading: Pinning
-        body: 'The npx config and the SessionStart hook `faf_setup` installs (`npx -y claude-faf-mcp --session-refresh`) are not pinned: they run the latest release, so fixes arrive without a reinstall, and a new major arrives the same way. To stay on a major, write it in your config yourself: `"args": ["-y", "claude-faf-mcp@6"]`. The `.mcpb` runs the version it was built from.'
-      - heading: Then
-        body: |-
-          Run the `faf` prompt — Claude scores your project, fills what the repo can, asks you what only you can answer, verifies and syncs.
-
-          Or tell Claude your 3Ws: *"I'm building [what] for [who] because [why]"*
-      - heading: How It Works
-        body: |-
-          ```
-          You → 3 answers → project.faf → AI reads it → every session → forever
-
-          project.faf  ──→  CLAUDE.md     (faf_sync)
-          project.faf  ──→  MEMORY.md     (faf_tri_sync 🐘)
-          ```
-
-          Language, framework, package manager, build tools — faf-cli detects them from your existing files. The human context is the part only you can give.
 
           ---
       - heading: For Claude Code teams
@@ -762,11 +768,11 @@ docs:
           At 55%, AI guesses half the time. At 100%, AI knows your project. The score is faf-cli's `scoreFafYaml` — the always-33 number `faf score` prints for the same file.
 
           ---
-      - heading: MCP Tools — Core 14, 30 with `FAF_TOOLS=all`
+      - heading: MCP Tools — Core 15, 30 with `FAF_TOOLS=all`
         body: |-
           Every tool with a real call and its output: [TOOLS.md](TOOLS.md).
 
-          By default claude-faf-mcp lists the Core 14 — the lifecycle tools you reach for. Set `FAF_TOOLS=all` to list the Extended tools too; every tool is callable by name either way. Retired in 6.0.0: `faf_clear`, `faf_friday`, `faf_guide` and `faf_write` (a call by name returns one line naming what to use instead), the AGENTS.md / .cursorrules / GEMINI.md / conductor imports into project.faf, and `faf_check` protect/unlock.
+          By default claude-faf-mcp lists the Core 15 — the lifecycle tools you reach for. Set `FAF_TOOLS=all` to list the Extended tools too; every tool is callable by name either way. Retired in 6.0.0: `faf_clear`, `faf_friday`, `faf_guide` and `faf_write` (a call by name returns one line naming what to use instead), the AGENTS.md / .cursorrules / GEMINI.md / conductor imports into project.faf, and `faf_check` protect/unlock.
 
           Every tool runs on the faf-cli this package depends on. Nothing is run from your PATH.
 
@@ -775,6 +781,7 @@ docs:
           |------|---------|
           | `faf_init` | Create project.faf for a folder (faf-cli detects the stack) |
           | `faf_auto` | Fill project.faf from the repo's own files, then CLAUDE.md |
+          | `faf_git` | Author a project.faf from a repo URL (clones it with git — uses the network); the goal and 6Ws stay empty, and the repo's suggestions are returned |
           | `faf_go` | The goal and the 6Ws: suggestions from the repo, with their source, for you to confirm |
           | `faf_score` | AI-readiness score (0-100%), from faf-cli |
           | `faf_bench` | Benchmark AI grounding — cold vs with the .faf, graded mechanically, with a receipt |
@@ -796,7 +803,6 @@ docs:
           | `faf_readme` | Suggest the goal and 6Ws from README, package.json and Cargo.toml, each with its source; writes nothing |
           | `faf_human_add` | Set one 6W slot in project.faf to text you confirmed |
           | `faf_formats` | The formats faf-cli finds in the folder, and what faf_auto would write (dry run) |
-          | `faf_git` | Author a project.faf from a repo URL (clones it with git — uses the network); the goal and 6Ws stay empty, and the repo's suggestions are returned |
           | `faf_check` | faf-cli's validateFaf and the state of every slot |
           | `faf_dna` | The project's .faf-dna lineage (reads only) |
           | `faf_status` | Whether the project has a .faf, with its first lines |
