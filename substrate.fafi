@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-09'
+generated: '2026-12-10'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -289,7 +289,7 @@ docs:
           *[faf.one](https://faf.one) · MIT*
   - repo: Wolfe-Jam/faf-cli
     path: README.md
-    sha: bb8a6c2f08f7b8e5b2912c70651809d446dfb01c
+    sha: 7cd90e7dcaab03f4df7aca940e8a6800057c6844
     intro: CLI for the .faf and .fafm IANA-registered formats — AI context + memory that versions with your code
     sections:
       - heading: How it works
@@ -364,7 +364,7 @@ docs:
           | Command | What it does |
           |---------|--------------|
           | `faf init` | Create `project.faf` from your local project; suggest the goal and six W's |
-          | `faf git <url>` | `project.faf` for any public GitHub repo, from one shallow clone |
+          | `faf git <url>` | The `.faf` for any public GitHub repo, from one shallow clone (printed; `--output` saves it) |
           | `faf auto` | Detect the stack, fill the slots it detects, score; suggest the goal and six W's (runs `faf init` first if there is no `project.faf`) |
           | `faf go` | Fill the human slots: each suggestion in gray, Tab to edit, Enter to confirm (`--github`: also the repo's GitHub description) |
           | `faf score` | Check AI-readiness (0–100%) |
