@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-11'
+generated: '2026-12-12'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -2102,7 +2102,7 @@ docs:
           *"It's so logical if it didn't exist, AI would have built it itself" — Claude*
   - repo: Wolfe-Jam/rust-faf-mcp
     path: README.md
-    sha: aa3fbdf8dbb6f746eaa47332bd5d7b69c0d9039a
+    sha: ca800449a0a29d1a581d7c959dcc031fd1c4cad3
     intro: RMCP — the Rust-native MCP server for FAF (Foundational AI-context Format). Single binary (about 5 MB), stdio transport. cargo install rust-faf-mcp. Built on the rmcp Rust MCP SDK + faf-rust-sdk.
     sections:
       - heading: rust-faf-mcp
@@ -2111,9 +2111,9 @@ docs:
 
           ⭐ [Star it on GitHub](https://github.com/Wolfe-Jam/rust-faf-mcp): bookmarks it for you, helps other devs find it too.
 
-          **The Your-Files-Stay-Yours Edition (v0.9.1)** — `one.faf/rust-faf-mcp` · **rmcp 3.10.0** (MCP Tier 1 foundation) · **faf-rust-sdk 3.1.1** (the same always-33 kernel `faf-wasm-sdk` uses) · solid cargo-native Rust MCP for Rust devs
+          **The Your-Files-Stay-Yours Edition (v0.9.2)** — `one.faf/rust-faf-mcp` · **rmcp 3.10.0** (MCP Tier 1 foundation) · **faf-rust-sdk 3.1.1** (the same always-33 kernel `faf-wasm-sdk` uses) · solid cargo-native Rust MCP for Rust devs
 
-          **v0.9.1** — rmcp 3.10.0 clears three rmcp security advisories (RUSTSEC-2026-0457, 0461, 0462); this server runs over stdio and never compiled the affected code. 0.9.0's change still leads: `faf_sync` keeps your hand-written CLAUDE.md, refuses what it can't write safely, and says so. See [CHANGELOG](./CHANGELOG.md).
+          **v0.9.2** — `skills/list` and `skills/get` now answer on the wire, as the Skills extension Beta specifies. 0.9.0's change still leads: `faf_sync` keeps your hand-written CLAUDE.md, refuses what it can't write safely, and says so. See [CHANGELOG](./CHANGELOG.md).
 
           **FAF defines. AGENTS.md instructs. AI codes.**
 
@@ -2129,7 +2129,7 @@ docs:
           Rust-native [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server for [FAF](https://faf.one) — structured AI project context in YAML (`application/vnd.faf+yaml`). Single binary (about 5 MB), stdio transport. Built on [`rmcp`](https://crates.io/crates/rmcp) and [`faf-rust-sdk`](https://crates.io/crates/faf-rust-sdk).
       - heading: Claude Code
         body: |-
-          claude mcp add faf -- npx --yes rust-faf-mcp@0.9.1
+          claude mcp add faf -- npx --yes rust-faf-mcp@0.9.2
           ```
 
           ```jsonc
@@ -2138,13 +2138,13 @@ docs:
             "mcpServers": {
               "faf": {
                 "command": "npx",
-                "args": ["--yes", "rust-faf-mcp@0.9.1"]
+                "args": ["--yes", "rust-faf-mcp@0.9.2"]
               }
             }
           }
           ```
 
-          After `cargo install rust-faf-mcp --version 0.9.1`, `"command": "rust-faf-mcp"` is the install. Until you have proven that binary, use the npx pin.
+          After `cargo install rust-faf-mcp --version 0.9.2`, `"command": "rust-faf-mcp"` is the install. Until you have proven that binary, use the npx pin.
 
           No flags, no config files, no network listener. Pure stdio JSON-RPC.
 
@@ -2304,7 +2304,7 @@ docs:
       - heading: Links
         body: |-
           - [crates.io/crates/rust-faf-mcp](https://crates.io/crates/rust-faf-mcp)
-          - [npmjs.com/package/rust-faf-mcp](https://www.npmjs.com/package/rust-faf-mcp) — `npx --yes rust-faf-mcp@0.9.1` (no Rust toolchain; downloads GH Release binary)
+          - [npmjs.com/package/rust-faf-mcp](https://www.npmjs.com/package/rust-faf-mcp) — `npx --yes rust-faf-mcp@0.9.2` (no Rust toolchain; downloads GH Release binary)
 
           - [Dual-package publish guide](https://github.com/Wolfe-Jam/mcp-better/blob/main/docs/DUAL-PACKAGE-RUST-MCP.md) — cargo + npm (this server is the product example)
           - [docs/DUAL-PACKAGE.md](./docs/DUAL-PACKAGE.md) — pointer + OIDC docs for this repo
