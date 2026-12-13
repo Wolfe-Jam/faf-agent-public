@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-12'
+generated: '2026-12-13'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -289,16 +289,16 @@ docs:
           *[faf.one](https://faf.one) · MIT*
   - repo: Wolfe-Jam/faf-cli
     path: README.md
-    sha: bc6ed6d4ce5b74efb3f2238593d3e30ef3680d65
+    sha: a461e25763e8d21a630e372db9d34a6ea9c59f3a
     intro: CLI for the .faf and .fafm IANA-registered formats — AI context + memory that versions with your code
     sections:
       - heading: How it works
         body: |-
           | Step | Run | You get |
           |------|-----|---------|
-          | **1. Detect** | `npx faf-cli auto` | `project.faf` with your stack detected and scored, plus suggestions for the goal and six W's |
-          | **2. Confirm** | `npx faf-cli go` | each suggestion in gray: Tab to edit, Enter to confirm. Only what you confirm is written |
-          | **3. Write** | `npx faf-cli export` · `npx faf-cli sync` | `AGENTS.md`, `GEMINI.md`, `.cursorrules` and Copilot's instructions · `CLAUDE.md`, importing `AGENTS.md` |
+          | **1. Detect** | `bunx faf-cli auto` | `project.faf` with your stack detected and scored, plus suggestions for the goal and six W's |
+          | **2. Confirm** | `bunx faf-cli go` | each suggestion in gray: Tab to edit, Enter to confirm. Only what you confirm is written |
+          | **3. Write** | `bunx faf-cli export` · `bunx faf-cli sync` | `AGENTS.md`, `GEMINI.md`, `.cursorrules` and Copilot's instructions · `CLAUDE.md`, importing `AGENTS.md` |
 
           <div align="center">
 
@@ -391,19 +391,18 @@ docs:
           faf memory etch "a durable fact" --id my-fact
           faf memory show
           ```
-      - heading: What's New in v8.16.0 — The Root Edition
+      - heading: What's New in v8.17.0 — The MCP Variant Edition
         body: |-
-          **project.faf is created only in the repo's root folder, and its language and type come from the code itself.**
+          **`mcp` narrows to `mcp-stateless` or `mcp-database` from the repo's facts, and for every type the app type owns the slots: `faf score` says when 100% is out of reach.**
 
-          - **project.faf lives in the repo's root folder** ([#331](https://github.com/Wolfe-Jam/faf-cli/pull/331)): in a git repo, its top-level folder (or a package inside it with its own manifest); otherwise the folder you're in, never home, `/` or a folder of projects like `~/Projects`. `faf init`, `faf auto` and `faf conductor import` refuse anywhere else and say where the root is.
-          - **`faf git <url>` prints the `.faf`** and its score; `--output` saves it, so another repo's context is never written as yours.
-          - **Language from the bytes of code** ([#326](https://github.com/Wolfe-Jam/faf-cli/pull/326)): the manifest's language stands when the code backs it; otherwise the language with the most code wins, with the reason in `# found:`.
-          - **A stray file is a hint, not the type** ([#327](https://github.com/Wolfe-Jam/faf-cli/pull/327), [#328](https://github.com/Wolfe-Jam/faf-cli/pull/328)): a manifest sets the type only when the code backs it; a Rust crate with a binary is `cli`, a README of links is `documentation`.
-          - **The build tool the build script runs** ([#330](https://github.com/Wolfe-Jam/faf-cli/pull/330)): `tsc -b && vite build` is Vite, a framework beats an orchestrator, and `package.json` fills `test` and `lint` only in a JavaScript project (django no longer gets `npm run test`).
-          - **`faf hash`** ([#325](https://github.com/Wolfe-Jam/faf-cli/pull/325)): the facts hash as open code, `v1:<sha256>`, the value fafHub keeps for each version. And `fetchRepoArchive` ([#324](https://github.com/Wolfe-Jam/faf-cli/pull/324)): `faf git`'s fetch with no git, for a Worker.
-      - heading: v8.15.0 — The Every Command Edition
+          - **MCP server variants** ([#338](https://github.com/Wolfe-Jam/faf-cli/pull/338)): a database driver, client or ORM among a manifest's runtime dependencies makes an MCP server `mcp-database` (17 slots, `database` filled from the fact); none makes it `mcp-stateless` (15 slots). `# found:` says which: `mcp-stateless: no database in package.json`.
+          - **More MCP servers found**: from the v2 TypeScript SDK (`@modelcontextprotocol/server`) and from Rust's `rmcp` with its `server` feature; a client-only use is not a server.
+          - **`slotignored` comes only from the app type**: one written by hand into a slot the type counts is opened by `faf auto`, and `faf edit project.type` sets the slots for the new type.
+          - **`faf score` says when 100% is out of reach**: `94% is the highest score possible while these stay: stack.hosting 'None'.`, then `Fix it yourself, ask your AI, or report it to team@faf.one`.
+          - **`fetchRepoArchive` mode B** ([#337](https://github.com/Wolfe-Jam/faf-cli/pull/337)): opt-in `fill` brings in the package manifests a cut-short read missed, at the same commit.
+      - heading: v8.16.0 — The Root Edition
         body: |-
-          **Every stack faf-cli reads now gets its build, test and lint commands from what the repo declares, run with its own tools** ([#318](https://github.com/Wolfe-Jam/faf-cli/pull/318)): `pnpm run`, `uv run pytest`, `./mvnw test`, `dotnet test`, `bundle exec rspec`, `swift test`, `dart test`.
+          **project.faf is created only in the repo's root folder, and its language and type come from the code itself** ([#331](https://github.com/Wolfe-Jam/faf-cli/pull/331)): `faf init` and `faf auto` refuse anywhere else and say where the root is; `faf git <url>` prints, never writes another repo's context as yours.
 
           Earlier editions: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Wolfe-Jam/faf-cli/releases)
 
@@ -451,6 +450,7 @@ docs:
         body: |-
           Pivotal releases — full history in [CHANGELOG.md](./CHANGELOG.md):
 
+          - **v8.17 — MCP Variant** — `mcp` narrows to `mcp-stateless` or `mcp-database` from the facts; the app type owns the slots.
           - **v8.16 — Root** — project.faf only in the repo's root folder; language and type from the code itself.
           - **v8.15 — Every Command** — build, test and lint commands for every stack, from what the repo declares, run with its own tools.
           - **v8.14 — Every Stack** — Python and every stack read from what the manifest declares: name, type, description.
@@ -488,7 +488,7 @@ docs:
           bun run test                   # the full suite: WJTTC tiers + e2e
           ```
 
-          3,139 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
+          3,395 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
 
           - **WJTTC Build Resilience** — regression classes locked.
           - **WJTTC Kernel Stress** — WASM kernel boundary tests.
@@ -2102,7 +2102,7 @@ docs:
           *"It's so logical if it didn't exist, AI would have built it itself" — Claude*
   - repo: Wolfe-Jam/rust-faf-mcp
     path: README.md
-    sha: ca800449a0a29d1a581d7c959dcc031fd1c4cad3
+    sha: 7a8a7118b862b6ea7b3dc3da5556d8bfe540dcb0
     intro: RMCP — the Rust-native MCP server for FAF (Foundational AI-context Format). Single binary (about 5 MB), stdio transport. cargo install rust-faf-mcp. Built on the rmcp Rust MCP SDK + faf-rust-sdk.
     sections:
       - heading: rust-faf-mcp
@@ -2258,9 +2258,11 @@ docs:
 
           ```bash
           cargo test    # runs all 225
-      - heading: 'Optional: block push on red CI twin'
+      - heading: because the suite reaches servers by URL (the released server is stdio only)
         body: |-
-          bash scripts/install-hooks.sh
+          cargo run --example conformance_http &
+          npx -y @modelcontextprotocol/conformance@0.2.0-alpha.12 server \
+            --url http://127.0.0.1:8001/mcp --scenario sep-2640-skills-enumeration
           ```
 
           | File | Tests | Coverage |
