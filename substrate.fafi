@@ -1,6 +1,6 @@
 format: faf
 type: substrate-bundle
-generated: '2026-12-16'
+generated: '2026-12-18'
 source: 'gen: build-substrate-bundle.mjs — READMEs are mobile doctrine, approved as published'
 docs:
   - repo: Wolfe-Jam/faf
@@ -289,7 +289,7 @@ docs:
           *[faf.one](https://faf.one) · MIT*
   - repo: Wolfe-Jam/faf-cli
     path: README.md
-    sha: a461e25763e8d21a630e372db9d34a6ea9c59f3a
+    sha: 765a54478f9855f3ad94648e500d33a5f00ec836
     intro: CLI for the .faf and .fafm IANA-registered formats — AI context + memory that versions with your code
     sections:
       - heading: How it works
@@ -395,11 +395,13 @@ docs:
         body: |-
           **`mcp` narrows to `mcp-stateless` or `mcp-database` from the repo's facts, and for every type the app type owns the slots: `faf score` says when 100% is out of reach.**
 
+          **8.17.1:** `fetchRepoArchive`'s opt-in `fill` brings in each crate's entry files with its manifest, stays within its caps, and says what it left out in `fillNote` ([#343](https://github.com/Wolfe-Jam/faf-cli/pull/343)).
+
           - **MCP server variants** ([#338](https://github.com/Wolfe-Jam/faf-cli/pull/338)): a database driver, client or ORM among a manifest's runtime dependencies makes an MCP server `mcp-database` (17 slots, `database` filled from the fact); none makes it `mcp-stateless` (15 slots). `# found:` says which: `mcp-stateless: no database in package.json`.
           - **More MCP servers found**: from the v2 TypeScript SDK (`@modelcontextprotocol/server`) and from Rust's `rmcp` with its `server` feature; a client-only use is not a server.
           - **`slotignored` comes only from the app type**: one written by hand into a slot the type counts is opened by `faf auto`, and `faf edit project.type` sets the slots for the new type.
           - **`faf score` says when 100% is out of reach**: `94% is the highest score possible while these stay: stack.hosting 'None'.`, then `Fix it yourself, ask your AI, or report it to team@faf.one`.
-          - **`fetchRepoArchive` mode B** ([#337](https://github.com/Wolfe-Jam/faf-cli/pull/337)): opt-in `fill` brings in the package manifests a cut-short read missed, at the same commit.
+          - **`fetchRepoArchive` mode B** ([#337](https://github.com/Wolfe-Jam/faf-cli/pull/337)): opt-in `fill` brings in the package manifests a cut-short read missed, at the same commit (with each crate's entry files since 8.17.1).
       - heading: v8.16.0 — The Root Edition
         body: |-
           **project.faf is created only in the repo's root folder, and its language and type come from the code itself** ([#331](https://github.com/Wolfe-Jam/faf-cli/pull/331)): `faf init` and `faf auto` refuse anywhere else and say where the root is; `faf git <url>` prints, never writes another repo's context as yours.
@@ -488,7 +490,7 @@ docs:
           bun run test                   # the full suite: WJTTC tiers + e2e
           ```
 
-          3,395 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
+          3,405 tests run on every pull request and push to main, on Ubuntu and macOS; Windows runs them too, and Node 22 / 24 jobs smoke-test the build and the packed CLI.
 
           - **WJTTC Build Resilience** — regression classes locked.
           - **WJTTC Kernel Stress** — WASM kernel boundary tests.
@@ -923,7 +925,7 @@ docs:
           **Zero-Config. Context that's just there — every session.**
   - repo: Wolfe-Jam/grok-faf-mcp
     path: README.md
-    sha: 463e415141d3557689fab22ba073dc45c43236eb
+    sha: d43f734ca99b2f1073f04e4dc5d254450f762a8c
     intro: First MCP server for Grok — URL-based AI context, FAST⚡️AF
     sections:
       - heading: grok-faf-mcp v2.3 — The Project Root Edition
@@ -1221,8 +1223,7 @@ docs:
           ├── src/
           │   ├── server.ts             → MCP server (GrokFafMcpServer)
           │   ├── handlers/
-          │   │   ├── championship-tools.ts  → 55+ tool definitions
-          │   │   ├── tool-registry.ts       → Visibility filtering (core/advanced)
+          │   │   ├── tools.ts               → The live tool set (FafToolHandler)
           │   │   └── engine-adapter.ts      → FAF engine bridge
           │   ├── faf-core/commands/score.ts → faf-cli scoreFafYaml (always-33)
           │   ├── types/                     → Canonical type substrate (1.5)
@@ -1267,7 +1268,6 @@ docs:
           | `wjttc-bun` | WJTTC bun-migration + integrity |
           | `rag-system` | RAG query, caching, context retrieval |
           | `security` | Input validation + security guards |
-          | `visibility` | Tool visibility (core/advanced filtering) |
 
           ---
       - heading: Status & known limitations (v2.3)
