@@ -1,5 +1,5 @@
 <!-- faf: faf-agent | Python | mcp-server | The Voice of FAF — format-grade MCP -->
-<!-- faf: doc=memory | canonical=project.faf | score=100 | family=FAF | siblings=CLAUDE.md,README.md,SPEC.md,Soul.md,project.faf -->
+<!-- faf: doc=memory | canonical=project.faf | score=100 | family=FAF | siblings=CLAUDE.md,README.md,Soul.md,project.faf -->
 
 # faf-agent v0.1.0 — Memory Topics
 

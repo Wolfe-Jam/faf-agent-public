@@ -1,5 +1,5 @@
 <!-- faf: faf-agent | Python | mcp-server | The Voice of FAF — format-grade MCP -->
-<!-- faf: claim=project.faf | score=100 | family=FAF | siblings=README.md,Soul.md,SPEC.md | iana=vnd.faf+yaml,vnd.fafm+yaml -->
+<!-- faf: claim=project.faf | score=100 | family=FAF | siblings=README.md,Soul.md | iana=vnd.faf+yaml,vnd.fafm+yaml -->
 
 # CLAUDE.md — faf-agent v0.1.0
 
@@ -12,7 +12,6 @@ MCP server for FAF — cites the spec on every answer or refuses out-of-scope. I
 ```
 .approval-packets/v0.1.0-setup/  ← Keystone receipt (LOCKED 2026-05-04, 13 docs)
 Soul.md                          ← Voice contract v0.2.0 (LOCKED)
-SPEC.md                          ← PLAN-X v1.4 architectural contract (LOCKED)
 project.faf                      ← FCL slot data (faf_version 2.5.2, TROPHY 100%)
 README.md                        ← Apophatic register; byte-sealed from packet
 LICENSE                          ← MIT
@@ -24,7 +23,7 @@ tests/
 skill/                           ← Empty until Day 14 (FAF Skill manifest)
 ```
 
-Layer order: `Soul.md (voice) → SPEC.md (architecture) → project.faf (slots) → src/ + tests/`. Test Shadows discipline: every artifact ships with its test in the same commit.
+Layer order: `Soul.md (voice) → project.faf (slots) → src/ + tests/`. Test Shadows discipline: every artifact ships with its test in the same commit.
 
 ## Toolchain
 
@@ -41,7 +40,7 @@ Layer order: `Soul.md (voice) → SPEC.md (architecture) → project.faf (slots)
 - **Citation-or-silence** — every answer cites the spec or returns the "I don't know" refusal template (per Soul.md voice grammar).
 - **Apophatic guard** (Day 9) — keyword + `rapidfuzz` pattern-match against `src/citations.json`; refusal template on no-match.
 - **Rust IP via WASM bridge** — `fafb` (Mk4 scoring) + `faf-rust-sdk` (FAFb spec) consumed via `wasmtime`. Same bridge `faf-cli` uses.
-- **Sealed contracts** — `Soul.md` + `SPEC.md` + `README.md` are byte-equal to `.approval-packets/v0.1.0-setup/` copies; `test_repo_integrity.py` asserts this on every commit.
+- **Sealed contracts** — `Soul.md` + `README.md` are byte-equal to `.approval-packets/v0.1.0-setup/` copies; `test_repo_integrity.py` asserts this on every commit.
 
 ## Commands (planned, Day 6-7)
 

@@ -2,6 +2,28 @@
 
 All notable changes to `faf-agent` will be documented in this file. This About Repo tracks the public-facing release history; internal commits live in the private source repo.
 
+## [0.1.4] - 2026-05-11
+
+### Fixed
+- Memory calls to mcpaas.live work alongside Sessionless MCP
+
+## [0.1.3] - 2026-05-11
+
+### Fixed
+- `citations.json` ships inside the package
+
+## [0.1.2] - 2026-05-11
+
+### Fixed
+- The `faf-agent-mcp` command is installed with the package
+
+## [0.1.1] - 2026-05-07
+
+### Fixed
+- `cite` finds close matches for a topic
+- `validate_faf` and `score_faf` say they are not implemented yet and point to faf-cli
+- Clearer refusals for questions outside scope
+
 ## [0.1.0] - 2026-05-04
 
 ### Added
@@ -16,7 +38,6 @@ All notable changes to `faf-agent` will be documented in this file. This About R
 ### Format
 - The agent is exactly the size of FAF. No more, no less.
 - Bi-sync with FAF: same size, same growth, same substrate.
-- See [`SPEC.md`](SPEC.md) for the architectural contract (PLAN-X v1.4, LOCKED).
 - See [`Soul.md`](Soul.md) for the voice contract (v0.2.0, LOCKED).
 
 ---

@@ -9,14 +9,13 @@ ai_tldr:
   stack: Python 3.10+ + FastMCP + faf-python-sdk + MCPaaS
   quality_bar: production_ready
   current_focus: v0.1.0 setup foundation locked; building toward Day 15 PyPI ship
-  your_role: Build features inside the locked Soul (Soul.md) and architecture (SPEC.md)
+  your_role: Build features inside the locked Soul (Soul.md)
 instant_context:
   what_building: MCP server that applies FAF optimally for any model, agent, human, or team — narrow domain, citation-mandatory, voice-memory-native
   tech_stack: Python 3.10+ + FastMCP + faf-python-sdk + MCPaaS
   main_language: Python
   key_files:
     - Soul.md
-    - SPEC.md
     - README.md
     - src/citations.json
     - tests/test_repo_integrity.py
@@ -31,16 +30,15 @@ project:
 ai_instructions:
   priority_order:
     - 1. Read Soul.md — the Voice contract
-    - 2. Read SPEC.md — the architectural contract (PLAN-X v1.4 LOCKED)
-    - 3. Read .approval-packets/v0.1.0-setup/ — the keystone receipt
-    - 4. Check tests/ — the Test Shadows that gate every artifact
+    - 2. Read .approval-packets/v0.1.0-setup/ — the keystone receipt
+    - 3. Check tests/ — the Test Shadows that gate every artifact
   working_style:
     code_first: true
     explanations: minimal
     quality_bar: zero_errors
     testing: required
   warnings:
-    - Soul.md and SPEC.md are LOCKED — no edits without version bump
+    - Soul.md is LOCKED — no edits without version bump
     - Every artifact ships with its Test Shadow in the same commit
     - Citation-or-silence — every answer cites the spec or says "I don't know"
     - Apophatic discipline — define by negation, no marketing creep
