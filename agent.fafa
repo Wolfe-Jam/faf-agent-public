@@ -1,7 +1,7 @@
 # FAF Agent Card (.fafa) — FAFA, the Voice of FAF
 # The canonical FAF agent descriptor. Served at https://faf.one/.well-known/fafa
 # with Content-Type: application/vnd.fafa+yaml. The live agent is: uvx faf-agent-mcp.
-# Source of truth: github.com/Wolfe-Jam/faf-agent (project.faf). Every scalar quoted.
+# Public home: github.com/Wolfe-Jam/faf-agent-public (project.faf). Every scalar quoted.
 
 version: "1.0"
 agent:
@@ -31,12 +31,12 @@ capabilities:
     tags: ["faf", "citation"]
   - name: validate_faf
     type: tool
-    description: Validate a project.faf document against the .faf specification.
+    description: Points to faf-cli check to validate a project.faf. Built-in validation is planned for a later release.
     cites_spec: application/vnd.faf+yaml
     tags: ["faf", "validate"]
   - name: score_faf
     type: tool
-    description: Score a project.faf's AI-readiness (0–100).
+    description: Points to faf-cli score to score a project.faf (0–100). Built-in scoring is planned for a later release.
     cites_spec: application/vnd.faf+yaml
     tags: ["faf", "score"]
   - name: etch_memory
@@ -62,7 +62,7 @@ endpoints:
     transport: http
     location: https://faf-voice.vercel.app/agent
 provenance:
-  faf: https://github.com/Wolfe-Jam/faf-agent/blob/main/project.faf
+  faf: https://github.com/Wolfe-Jam/faf-agent-public/blob/main/project.faf
   mediaType: application/vnd.faf+yaml
   iana: https://www.iana.org/assignments/media-types/application/vnd.faf+yaml
   deterministic: true
@@ -82,7 +82,7 @@ metadata:
     substrate: mcpaas.live
     namepoint: "fafa-d091d8ba"
   discipline: 'Cites the spec or says "I don''t know" — no bluffing (apophatic guard).'
-  repository: https://github.com/Wolfe-Jam/faf-agent
+  repository: https://github.com/Wolfe-Jam/faf-agent-public
   public_repo: https://github.com/Wolfe-Jam/faf-agent-public
   pypi: faf-agent-mcp
   trinity:
