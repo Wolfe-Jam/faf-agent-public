@@ -15,7 +15,7 @@
 
 **The Voice of FAF.**
 
-A sensible, reliable agent that knows the most about the FAF format. It answers questions about `.faf`, `.fafm`, and `.fafa` documents — always citing the spec or clearly refusing when a question is outside scope.
+A sensible, reliable agent that knows the most about the FAF format. It answers questions about `.faf`, `.fafm`, and `.fafb` documents — always citing the spec or clearly refusing when a question is outside scope.
 
 Exactly the size of FAF. No more, no less.
 
@@ -24,10 +24,10 @@ Exactly the size of FAF. No more, no less.
 ---
 
 **What it does**
-- Answers specification questions with citations
+- Answers specification questions with citations (`ask` needs an `XAI_API_KEY`; `cite` needs no key)
 - Points you to faf-cli to validate or score a `.faf` (planned as built-in tools in a later release)
 - Refuses out-of-scope questions cleanly
-- Maintains voice-native memory on a namepoint
+- Maintains voice-native memory on a namepoint (needs an `MCPAAS_API_KEY`)
 
 **What it does not do**
 - General-purpose reasoning or coding

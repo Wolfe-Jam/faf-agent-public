@@ -24,14 +24,14 @@ All notable changes to `faf-agent` will be documented in this file. This About R
 - `validate_faf` and `score_faf` say they are not implemented yet and point to faf-cli
 - Clearer refusals for questions outside scope
 
-## [0.1.0] - 2026-05-04
+## [0.1.0] - 2026-05-05
 
 ### Added
 - Initial release of FAF Agent — *The Voice of FAF*
 - Format-grade MCP server: cites the FAF spec on every answer or refuses out-of-scope
-- IANA-registered media type support: `application/vnd.faf+yaml`, `application/vnd.fafm+yaml`
+- Media type support: `application/vnd.faf+yaml`, `application/vnd.fafm+yaml`
 - Dogfoods FAF format at TROPHY 100% (faf_version 2.5.2)
-- Spec citations (15 spec-section pointers — extends to 30 in v0.2.0)
+- Spec citations (30 spec-section pointers)
 - Apophatic refusal templates for out-of-scope queries
 - WJTTC test suite (Aero tier — sealed-artifact byte-equality; Tyres tier — live GitHub anchor verification)
 
