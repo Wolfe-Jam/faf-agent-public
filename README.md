@@ -8,14 +8,14 @@
 [![DOI: Agents paper](https://img.shields.io/badge/DOI-Agents%20paper-FF6B35)](https://doi.org/10.5281/zenodo.21951641)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-> 📖 **Public About Repo** — this is the public face of [`Wolfe-Jam/faf-agent`](https://github.com/Wolfe-Jam/faf-agent) (source private). Spec, README, format docs, skill manifest, project.faf — no source code. Same shape as Anthropic's [`claude-code`](https://github.com/anthropics/claude-code) repo: public face, private engine.
+> 📖 **Public About Repo** — this is the public face of [`Wolfe-Jam/faf-agent`](https://github.com/Wolfe-Jam/faf-agent) (source private). README, format docs, skill manifest, project.faf — no source code. Same shape as Anthropic's [`claude-code`](https://github.com/anthropics/claude-code) repo: public face, private engine.
 
 ⭐ [Star it on GitHub](https://github.com/Wolfe-Jam/faf-agent-public): bookmarks it for you, helps other devs find it too.
 
 
 **The Voice of FAF.**
 
-A sensible, reliable agent that knows the most about the FAF format. It validates, scores, and answers questions about `.faf`, `.fafm`, and `.fafa` documents — always citing the spec or clearly refusing when a question is outside scope.
+A sensible, reliable agent that knows the most about the FAF format. It answers questions about `.faf`, `.fafm`, and `.fafb` documents — always citing the spec or clearly refusing when a question is outside scope.
 
 Exactly the size of FAF. No more, no less.
 
@@ -24,10 +24,10 @@ Exactly the size of FAF. No more, no less.
 ---
 
 **What it does**
-- Validates and scores .faf documents (faf-cli kernel; native in v0.2.0)
-- Answers specification questions with citations
+- Answers specification questions with citations (`ask` needs an `XAI_API_KEY`; `cite` needs no key)
+- Points you to faf-cli to validate or score a `.faf` (planned as built-in tools in a later release)
 - Refuses out-of-scope questions cleanly
-- Maintains voice-native memory on a namepoint
+- Maintains voice-native memory on a namepoint (needs an `MCPAAS_API_KEY`)
 
 **What it does not do**
 - General-purpose reasoning or coding
@@ -43,7 +43,7 @@ uvx faf-agent-mcp
 # Via Claude Code, Cursor, or any MCP host
 ```
 
-**Home:** [faf.one/agent](https://faf.one/agent) · **Passport:** [faf.one/.well-known/fafa](https://faf.one/.well-known/fafa) · **Spec:** [AGENT-FORMAT.md](AGENT-FORMAT.md)
+**Home:** [faf.one/agent](https://faf.one/agent) · **Passport:** [faf.one/.well-known/fafa](https://faf.one/.well-known/fafa) · **Spec:** [AGENT-FORMAT.md](https://github.com/Wolfe-Jam/faf/blob/main/AGENT-FORMAT.md)
 
 ## Citation
 

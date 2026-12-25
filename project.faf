@@ -8,20 +8,17 @@ ai_tldr:
   project: faf-agent — the Voice of FAF (MCP server)
   stack: Python 3.10+ + FastMCP + faf-python-sdk + MCPaaS
   quality_bar: production_ready
-  current_focus: v0.1.0 setup foundation locked; building toward Day 15 PyPI ship
-  your_role: Build features inside the locked Soul (Soul.md) and architecture (SPEC.md)
+  current_focus: v0.1.4 on PyPI
+  your_role: Build features inside the locked Soul (Soul.md)
 instant_context:
   what_building: MCP server that applies FAF optimally for any model, agent, human, or team — narrow domain, citation-mandatory, voice-memory-native
   tech_stack: Python 3.10+ + FastMCP + faf-python-sdk + MCPaaS
   main_language: Python
   key_files:
     - Soul.md
-    - SPEC.md
     - README.md
-    - src/citations.json
-    - tests/test_repo_integrity.py
-    - tests/test_citations_resolve.py
-    - .approval-packets/v0.1.0-setup/
+    - agent.fafa
+    - skill/SKILL.md
 project:
   name: faf-agent
   goal: Apply FAF optimally for any model, agent, human, or team — cite the spec on every answer, refuse out-of-scope, grow organically through legitimate engagement
@@ -31,16 +28,14 @@ project:
 ai_instructions:
   priority_order:
     - 1. Read Soul.md — the Voice contract
-    - 2. Read SPEC.md — the architectural contract (PLAN-X v1.4 LOCKED)
-    - 3. Read .approval-packets/v0.1.0-setup/ — the keystone receipt
-    - 4. Check tests/ — the Test Shadows that gate every artifact
+    - 2. Read README.md — what the agent does and does not do
   working_style:
     code_first: true
     explanations: minimal
     quality_bar: zero_errors
     testing: required
   warnings:
-    - Soul.md and SPEC.md are LOCKED — no edits without version bump
+    - Soul.md is LOCKED — no edits without version bump
     - Every artifact ships with its Test Shadow in the same commit
     - Citation-or-silence — every answer cites the spec or says "I don't know"
     - Apophatic discipline — define by negation, no marketing creep
@@ -83,11 +78,11 @@ preferences:
   testing: required
   documentation: as_needed
 state:
-  phase: setup_foundation
-  version: 0.1.0
-  focus: Day 1 complete — repo + scaffold + Test Shadow + .gitignore + keystone packet
+  phase: released
+  version: 0.1.4
+  focus: public docs match the 0.1.4 package
   status: green_flag
-  next_milestone: Day 2-3 citations to 30
+  next_milestone: built-in validate and score
   blockers: null
 scores:
   faf_score: 100
@@ -110,7 +105,7 @@ human_context:
   what: The Voice of FAF — a sensible, reliable Agent that knows the most about FAF, applies it optimally, and cites the spec on every answer
   why: AI needed a foundational context layer addressable in its own voice — the substrate's own representative
   where: MCP-compatible hosts (Claude Code, Cursor, Codex, Anti-gravity, Smithery, palebluedot, skills.faf.one), plus mcpaas.live/agent edge endpoint
-  when: 2026-05-04 — Day 1 of forever; v0.1.0 setup foundation locked, building toward Day 15 PyPI ship
+  when: 2026-05-04 — Day 1 of forever; v0.1.4 on PyPI since 2026-05-11
   how: Soul.md system prompt + apophatic guard (deterministic) + citation enforcement (schema-validated) + FAF-RAG retrieval + Test Shadows per Major code block + WJTTC 4-tier suite gates publish
 ai_scoring_details:
   system_date: 2025-09-20
@@ -122,7 +117,7 @@ ai_scoring_details:
   trust_embedded: COUNT ONCE architecture - trust MY embedded scores
 claude_code:
   detected: true
-  has_claude_md: false
+  has_claude_md: true
 faf_dna:
   birth_dna: 24
   birth_certificate: FAF-2026-FAFAGENT-V010

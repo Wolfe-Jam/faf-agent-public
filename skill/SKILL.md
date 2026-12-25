@@ -70,14 +70,14 @@ Add to your MCP client config:
 Optional environment variables:
 
 - `XAI_API_KEY` — enables real RAG via xAI Grok Collections (Mock client used when unset)
-- `MCPAAS_API_KEY` — enables `etch_memory` / `recall_memory` against mcpaas.live (read-only without)
+- `MCPAAS_API_KEY` — enables `etch_memory` / `recall_memory` against mcpaas.live (without it, memory lasts only while the server runs)
 
 ## The FAF Family
 
 | Format | Layer | Purpose | Status |
 |---|---|---|---|
 | `.faf` | FCL — Foundational Context Layer | Project context, AI-readable | IANA registered |
-| `.fafm` | VML — Voice Memory Layer | Persistent voice memory | IANA registration in progress |
+| `.fafm` | VML — Voice Memory Layer | Persistent voice memory | IANA registered |
 | `.fafb` | Binary | Compact wire format | IETF queued |
 
 ## Resources

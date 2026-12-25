@@ -37,12 +37,19 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-cov>=4.0",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.0",
+    "build>=1.0",
+    "twine>=5.0",
 ]
 
+[project.scripts]
+faf-agent-mcp = "faf_agent_mcp.server:main"
+
 [project.urls]
-Homepage = "https://github.com/Wolfe-Jam/faf-agent"
+Homepage = "https://github.com/Wolfe-Jam/faf-agent-public"
 Documentation = "https://faf.one/agent"
-"Bug Tracker" = "https://github.com/Wolfe-Jam/faf-agent/issues"
+"Bug Tracker" = "https://github.com/Wolfe-Jam/faf-agent-public/issues"
 "FAF Specification" = "https://faf.one"
 
 [build-system]
@@ -54,6 +61,11 @@ path = "src/faf_agent_mcp/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/faf_agent_mcp"]
+# Soul.md ships inside the package (src/faf_agent_mcp/Soul.md is a real
+# byte-equal copy of the repo-root Soul.md; test_soul_md_in_package_matches_root
+# asserts they stay in sync). Without this file inside the package, runtime
+# reads via `Path(__file__).parent / "Soul.md"` fail and `uvx faf-agent-mcp`
+# crashes with FileNotFoundError on import.
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -74,3 +86,23 @@ markers = [
     "aero: WJTTC Aero tier — polish, verbatim content, family marks",
     "tyres: WJTTC Tyres tier — live external probes (costs money + creds, may skip)",
 ]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+exclude = ["dist/", "build/", ".venv/", "tests/"]
+
+[[tool.mypy.overrides]]
+module = ["xai_sdk", "xai_sdk.*"]
+ignore_missing_imports = true
+disable_error_code = ["import-untyped"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+exclude = ["dist", "build", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
